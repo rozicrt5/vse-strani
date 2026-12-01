@@ -34,7 +34,7 @@ SOURCES = [
     {"id": "n1", "name": "N1 Slovenija", "bias": "L", "home": "https://n1info.si",
      "feeds": ["https://n1info.si/feed/", "https://n1info.si/novice/slovenija/feed/"]},
     {"id": "dnevnik", "name": "Dnevnik", "bias": "L", "home": "https://www.dnevnik.si",
-     "feeds": ["https://www.dnevnik.si/rss.xml", "https://www.dnevnik.si/rss/novice"],
+     "feeds": ["https://www.dnevnik.si/rss.xml"],
      "fallback": "dnevnik.si"},
     {"id": "necenzurirano", "name": "Necenzurirano", "bias": "L", "home": "https://necenzurirano.si",
      "feeds": ["https://necenzurirano.si/rss"], "fallback": "necenzurirano.si"},
