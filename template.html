@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Slovenske novice iz levih, sredinskih in desnih medijev na enem mestu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 /* Layout: newsroom wall. Sticky masthead + topic tabs, lead grid of multi-outlet stories, blindspot strip, compact list, sources. */
 :root {
@@ -17,7 +17,7 @@
   --left-soft: #f6e3df;
   --center-soft: #ecebe6;
   --right-soft: #e0e9f5;
-  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --display: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
   --r: 10px;
 }
@@ -51,7 +51,7 @@ header.mast { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; 
 .brand-mark span:nth-child(1) { background: var(--left); }
 .brand-mark span:nth-child(2) { background: var(--center); }
 .brand-mark span:nth-child(3) { background: var(--right); }
-.brand b { font: 800 1.45rem/1 var(--display); letter-spacing: -0.02em; }
+.brand b { font: 800 1.4rem/1 var(--display); letter-spacing: -0.02em; }
 .stamp { color: var(--muted); font-size: 0.88rem; }
 nav.tabs { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; }
 nav.tabs button { border: 1px solid transparent; background: none; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.95rem; white-space: nowrap; color: var(--muted); }
@@ -60,11 +60,11 @@ nav.tabs button:hover { border-color: var(--line); }
 
 main { padding-block: 24px 48px; display: grid; gap: 40px; }
 .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
-.sec-head h2 { font: 800 1.35rem/1.2 var(--display); margin: 0; letter-spacing: -0.01em; }
+.sec-head h2 { font: 700 1.3rem/1.25 var(--display); margin: 0; letter-spacing: -0.01em; }
 .sec-head p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: end; }
-.intro h1 { font: 800 clamp(1.7rem, 4vw, 2.5rem)/1.1 var(--display); margin: 0 0 8px; letter-spacing: -0.02em; text-wrap: balance; }
+.intro h1 { font: 700 clamp(1.6rem, 4vw, 2.3rem)/1.15 var(--display); margin: 0 0 8px; letter-spacing: -0.02em; text-wrap: balance; }
 .intro p { margin: 0; color: var(--muted); max-width: 62ch; }
 .legend { display: flex; gap: 14px; font-size: 0.88rem; color: var(--muted); flex-wrap: wrap; }
 .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
@@ -73,9 +73,9 @@ main { padding-block: 24px 48px; display: grid; gap: 40px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; text-align: left; min-width: 0; transition: border-color .15s; }
 .card:hover { border-color: var(--muted); }
 .card.lead { grid-column: 1 / -1; }
-.card.lead h3 { font-size: clamp(1.3rem, 2.6vw, 1.75rem); }
+.card.lead h3 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); font-weight: 700; line-height: 1.25; }
 .kicker { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; display: flex; gap: 8px; flex-wrap: wrap; }
-.card h3 { font: 700 1.12rem/1.3 var(--display); margin: 0; text-wrap: balance; }
+.card h3 { font: 600 1.08rem/1.38 var(--display); margin: 0; letter-spacing: -0.005em; }
 .card .sum { margin: 0; color: var(--muted); font-size: 0.96rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .card.lead .sum { -webkit-line-clamp: 4; max-width: 75ch; }
 .meta { display: flex; justify-content: space-between; gap: 8px; font-size: 0.86rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: auto; flex-wrap: wrap; }
@@ -121,7 +121,7 @@ main { padding-block: 24px 48px; display: grid; gap: 40px; }
 .overlay { position: fixed; inset: 0; background: rgb(0 0 0 / .45); z-index: 20; display: flex; justify-content: center; align-items: flex-start; overflow-y: auto; padding: calc(env(safe-area-inset-top, 0px) + 24px) max(12px, env(safe-area-inset-right, 0px)) 24px max(12px, env(safe-area-inset-left, 0px)); }
 .panel { background: var(--bg); border-radius: 14px; max-width: 1040px; width: 100%; padding: 20px; display: grid; gap: 16px; }
 .panel-top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
-.panel h2 { font: 800 clamp(1.3rem, 3vw, 1.8rem)/1.2 var(--display); margin: 4px 0 0; text-wrap: balance; }
+.panel h2 { font: 700 clamp(1.25rem, 3vw, 1.7rem)/1.25 var(--display); margin: 4px 0 0; text-wrap: balance; }
 .close { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; width: 38px; height: 38px; cursor: pointer; font-size: 1.2rem; flex: none; }
 .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .col { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; display: grid; gap: 12px; align-content: start; border-top: 4px solid var(--c); }
@@ -129,10 +129,40 @@ main { padding-block: 24px 48px; display: grid; gap: 40px; }
 .col h3 small { color: var(--muted); font-weight: 600; }
 .art { display: grid; gap: 4px; padding-top: 10px; border-top: 1px solid var(--line); }
 .col h3 + .art { border-top: 0; padding-top: 0; }
-.art a { font-weight: 700; text-decoration: none; line-height: 1.3; }
+.art a { font: 600 1rem/1.38 var(--display); text-decoration: none; }
 .art a:hover { text-decoration: underline; }
 .art p { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .col .none { color: var(--muted); font-size: 0.92rem; font-style: italic; margin: 0; }
+
+/* photos */
+.card .body { display: flex; flex-direction: column; gap: 10px; min-width: 0; flex: 1; }
+.card.has-img { flex-direction: row; align-items: flex-start; gap: 14px; }
+.thumb { flex: none; width: 96px; height: 96px; border-radius: 8px; object-fit: cover; background: var(--center-soft); }
+.card.lead.has-img { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: stretch; }
+.card.lead .thumb { width: 100%; height: 100%; min-height: 220px; max-height: 340px; aspect-ratio: 4 / 3; }
+.card.has-img .meta { margin-top: 0; }
+/* search */
+.search { position: relative; flex: 1 1 220px; max-width: 340px; }
+.search input { width: 100%; font: inherit; font-size: 0.95rem; padding: 7px 12px 7px 34px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); }
+.search input:focus { outline: 2px solid var(--right); outline-offset: 1px; }
+.search svg { position: absolute; left: 11px; top: 50%; translate: 0 -50%; width: 16px; height: 16px; stroke: var(--muted); fill: none; stroke-width: 2; pointer-events: none; }
+.qinfo { margin: 0 0 12px; color: var(--muted); }
+.qinfo b { color: var(--ink); }
+.qinfo button { border: 0; background: none; padding: 0; text-decoration: underline; cursor: pointer; color: var(--ink); margin-left: 8px; }
+mark { background: #ffe58a; color: #1d1d1b; border-radius: 2px; padding: 0 1px; }
+.row .cmp { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; font-size: 0.78rem; padding: 1px 8px; cursor: pointer; margin-left: 8px; white-space: nowrap; font-weight: 600; }
+/* coverage summary */
+.summary { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; display: grid; gap: 10px; }
+.summary h3 { margin: 0; font: 700 1rem var(--display); }
+.summary p { margin: 0; }
+.summary .line { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.summary .line > span:first-child { font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; }
+.summary .line > span:first-child::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 0.85rem; padding: 1px 9px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); }
+.summary small { color: var(--muted); font-size: 0.82rem; }
+.lead-words { font-size: 0.9rem; color: var(--muted); margin: 0; }
+.lead-words b { color: var(--ink); font-weight: 600; }
 
 footer { border-top: 1px solid var(--line); padding-block: 20px 40px; color: var(--muted); font-size: 0.88rem; }
 
@@ -142,6 +172,11 @@ footer { border-top: 1px solid var(--line); padding-block: 20px 40px; color: var
   .cols, .sources { grid-template-columns: 1fr; }
   .row { grid-template-columns: minmax(0, 1fr) auto; }
   .row .src { grid-column: 1 / -1; }
+  .card.lead.has-img { grid-template-columns: 1fr; }
+  .card.lead .thumb { min-height: 0; max-height: 220px; aspect-ratio: 16 / 9; }
+  .thumb { width: 76px; height: 76px; }
+  .search { max-width: none; order: 3; flex-basis: 100%; }
+  .summary .line { grid-template-columns: 1fr; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -150,6 +185,7 @@ footer { border-top: 1px solid var(--line); padding-block: 20px 40px; color: var
   <div class="wrap">
     <a class="brand" href="#" aria-label="Vse strani, domov"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><b>Vse strani</b></a>
     <span class="stamp" id="stamp"></span>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input id="q" type="search" placeholder="Išči po novicah, npr. referendum" aria-label="Išči po novicah" autocomplete="off"></label>
     <nav class="tabs" id="tabs" aria-label="Rubrike"></nav>
   </div>
 </header>
@@ -177,6 +213,7 @@ footer { border-top: 1px solid var(--line); padding-block: 20px 40px; color: var
     <div class="sec-head"><h2 id="h-rest">Vse novice</h2>
       <div class="filters" id="sidefilter" aria-label="Filtriraj po strani"></div>
     </div>
+    <p class="qinfo" id="qinfo" hidden></p>
     <div class="list" id="rest"></div>
     <div class="more" id="more"></div>
   </section>
@@ -223,22 +260,43 @@ const D = /*__DATA__*/null;
   };
   const domSide = c => { const p = pct(c); const k = ["L", "C", "R"].sort((a, b) => p[b] - p[a])[0]; return `${p[k]} % ${SIDES[k].toLowerCase()}`; };
   const inTopic = s => topic === "Vse" || s.topic === topic;
+  const fold = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  let query = "", terms = [];
+  const artMatch = a => !terms.length || terms.every(t => fold(a.title + " " + a.desc + " " + (src[a.source] || {}).name).includes(t));
+  const storyMatch = s => !terms.length || s.articles.some(artMatch);
+  // highlight query terms (diacritic-insensitive) in already-escaped text
+  const hi = text => {
+    const e = esc(text);
+    if (!terms.length) return e;
+    const f = fold(e); let out = "", i = 0;
+    const ranges = [];
+    terms.forEach(t => { let k = f.indexOf(t); while (k >= 0) { ranges.push([k, k + t.length]); k = f.indexOf(t, k + t.length); } });
+    ranges.sort((a, b) => a[0] - b[0]);
+    ranges.forEach(([a, b]) => { if (a < i) return; out += e.slice(i, a) + "<mark>" + e.slice(a, b) + "</mark>"; i = b; });
+    return out + e.slice(i);
+  };
+  const img = (u, cls) => u ? `<img class="${cls}" src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.card')&&this.closest('.card').classList.remove('has-img');this.remove()">` : "";
 
   document.getElementById("stamp").textContent = "Posodobljeno " + fmt.format(new Date(D.generated));
 
   function card(s, i, lead) {
-    return `<button class="card${lead ? " lead" : ""}" data-i="${i}">
+    const words = lead && s.words ? ["L", "C", "R"].filter(k => s.words[k] && s.words[k].length).map(k => `${SIDES[k]}: <b>${s.words[k].slice(0, 3).map(esc).join(", ")}</b>`).join(" · ") : "";
+    return `<button class="card${lead ? " lead" : ""}${s.img ? " has-img" : ""}" data-i="${i}">
+      ${img(s.img, "thumb")}
+      <div class="body">
       <div class="kicker"><span>${esc(s.topic)}</span><span>·</span><span>${ago(s.updated)}</span></div>
-      <h3>${esc(s.title)}</h3>
-      ${s.summary ? `<p class="sum">${esc(s.summary)}</p>` : ""}
+      <h3>${hi(s.title)}</h3>
+      ${s.summary && (lead || !s.img) ? `<p class="sum">${hi(s.summary)}</p>` : ""}
+      ${words ? `<p class="lead-words">Poudarki strani: ${words}</p>` : ""}
       ${bar(s.counts)}
       <div class="meta"><span><strong>${s.nsources}</strong> ${nWord(s.nsources, VIR)} · ${s.articles.length} ${nWord(s.articles.length, CL)}</span><span>${domSide(s.counts)}</span></div>
+      </div>
     </button>`;
   }
 
   function render() {
     document.getElementById("tabs").innerHTML = TOPICS.map(t => `<button aria-pressed="${t === topic}" data-t="${t}">${t}</button>`).join("");
-    const all = D.stories.map((s, i) => ({ s, i })).filter(x => inTopic(x.s));
+    const all = D.stories.map((s, i) => ({ s, i })).filter(x => inTopic(x.s) && storyMatch(x.s));
     const multi = all.filter(x => x.s.nsources > 1);
 
     const top = multi.slice(0, 9);
@@ -251,7 +309,7 @@ const D = /*__DATA__*/null;
       const c = x.s.counts, miss = c.L === 0 ? "L" : "R";
       return `<button class="card" data-i="${x.i}">
         <span><span class="flag no${miss}">Slepa pega: ${miss === "L" ? "levica" : "desnica"} ne poroča</span></span>
-        <h3>${esc(x.s.title)}</h3>${bar(c, true)}
+        <h3>${hi(x.s.title)}</h3>${bar(c, true)}
         <div class="meta"><span>${x.s.nsources} ${nWord(x.s.nsources, VIR)}</span><span>${ago(x.s.updated)}</span></div></button>`;
     }).join("") : `<p class="empty">Danes ni izrazitih slepih peg.</p>`;
 
@@ -259,18 +317,41 @@ const D = /*__DATA__*/null;
       .map(([k, l]) => `<button aria-pressed="${k === side}" data-s="${k}">${l}</button>`).join("");
     let rows = [];
     all.forEach(x => x.s.articles.forEach(a => rows.push({ a, i: x.i })));
-    rows = rows.filter(r => src[r.a.source] && (side === "all" || src[r.a.source].bias === side));
+    rows = rows.filter(r => src[r.a.source] && (side === "all" || src[r.a.source].bias === side) && artMatch(r.a));
+    const qi = document.getElementById("qinfo");
+    qi.hidden = !terms.length;
+    if (terms.length) qi.innerHTML = `<b>${rows.length}</b> ${nWord(rows.length, CL)} za »${esc(query)}«<button id="qclear">Počisti iskanje</button>`;
     rows.sort((p, q) => (q.a.date || "").localeCompare(p.a.date || ""));
     document.getElementById("rest").innerHTML = rows.length ? rows.slice(0, shown).map(r => {
       const s = src[r.a.source];
       return `<div class="row"><span class="src" style="--c:${VARS[s.bias]}">${esc(s.name)}</span>
-        <a href="${esc(r.a.link)}" target="_blank" rel="noopener">${esc(r.a.title)}</a><time>${ago(r.a.date)}</time></div>`;
+        <span><a href="${esc(r.a.link)}" target="_blank" rel="noopener">${hi(r.a.title)}</a>${D.stories[r.i].nsources > 1 ? `<button class="cmp" data-open="${r.i}">Primerjaj ${D.stories[r.i].nsources} vire</button>` : ""}</span><time>${ago(r.a.date)}</time></div>`;
     }).join("") : `<p class="empty">Ni novic za ta izbor.</p>`;
     document.getElementById("more").innerHTML = rows.length > shown ? `<button id="morebtn">Pokaži več (${rows.length - shown})</button>` : "";
 
     document.getElementById("sources").innerHTML = ["L", "C", "R"].map(k => `<div style="--c:${VARS[k]}"><h3>${SIDES[k]}</h3><ul>` +
-      D.sources.filter(s => s.bias === k).map(s => `<li><a href="${esc(s.home)}" target="_blank" rel="noopener">${esc(s.name)}</a><small>${s.ok ? s.count + " " + nWord(s.count, CL) : "vir trenutno ni dosegljiv"}</small></li>`).join("") +
+      D.sources.filter(s => s.bias === k).map(s => `<li><a href="${esc(s.home)}" target="_blank" rel="noopener">${esc(s.name)}</a><small>${s.ok ? s.count + " " + nWord(s.count, CL) + (s.via === "google" ? " (prek Google News)" : "") : "vir trenutno ni dosegljiv"}</small></li>`).join("") +
       `</ul></div>`).join("");
+  }
+
+  function summary(s, by) {
+    if (s.nsources < 2) return "";
+    const lines = ["L", "C", "R"].map(k => {
+      const n = new Set(by[k].map(x => x.a.source)).size;
+      let txt;
+      if (!n) txt = `<span>O zgodbi ne poroča noben medij s te strani.</span>`;
+      else {
+        const w = (s.words && s.words[k]) || [];
+        txt = `<span>${n} ${nWord(n, ["medij", "medija", "mediji", "medijev"])}${w.length ? `; posebej poudarja: <span class="chips">${w.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</span>` : "; poroča podobno kot ostali."}</span>`;
+      }
+      return `<div class="line" style="--c:${VARS[k]};--soft:var(--${k === "L" ? "left" : k === "C" ? "center" : "right"}-soft)"><span>${SIDES[k]}</span>${txt}</div>`;
+    }).join("");
+    const p = pct(s.counts);
+    const lean = p.L > p.R + 20 ? "Zgodbo bolj pokrivajo levi mediji." : p.R > p.L + 20 ? "Zgodbo bolj pokrivajo desni mediji." : "Pokritost je med stranmi razmeroma uravnotežena.";
+    const first = s.first && src[s.first.source] ? `Prvi je poročal <b>${esc(src[s.first.source].name)}</b> (${fmt.format(new Date(s.first.date))}).` : "";
+    const common = s.common && s.common.length ? `<p>Skupne besede vseh strani: <span class="chips">${s.common.map(x => `<span class="chip" style="--soft:var(--center-soft)">${esc(x)}</span>`).join("")}</span></p>` : "";
+    return `<div class="summary"><h3>Primerjava poročanja</h3><p>${lean} ${first}</p>${common}${lines}
+      <small>Besede so izbrane samodejno: prikazane so tiste, ki jih ena stran v naslovih in povzetkih uporablja pogosteje od drugih.</small></div>`;
   }
 
   function openStory(i) {
@@ -282,6 +363,7 @@ const D = /*__DATA__*/null;
       <div class="panel-top"><div><div class="kicker"><span>${esc(s.topic)}</span><span>·</span><span>${s.nsources} ${nWord(s.nsources, VIR)}</span><span>·</span><span>${ago(s.updated)}</span></div>
       <h2 id="ptitle">${esc(s.title)}</h2></div><button class="close" id="close" aria-label="Zapri">×</button></div>
       ${bar(s.counts)}
+      ${summary(s, by)}
       <div class="cols">${["L", "C", "R"].map(k => `<div class="col" style="--c:${VARS[k]}"><h3>${SIDES[k]} <small>${by[k].length}</small></h3>${
         by[k].length ? by[k].map(({ a, o }) => `<div class="art"><span class="src" style="--c:${VARS[k]}">${esc(o.name)}</span>
           <a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a>${a.desc ? `<p>${esc(a.desc)}</p>` : ""}<time>${ago(a.date)}</time></div>`).join("")
@@ -297,10 +379,14 @@ const D = /*__DATA__*/null;
     const t = e.target.closest("[data-t]"); if (t) { topic = t.dataset.t; shown = 30; try { localStorage.setItem("vs-topic", topic); } catch (x) {} render(); return; }
     const sf = e.target.closest("[data-s]"); if (sf) { side = sf.dataset.s; shown = 30; render(); return; }
     if (e.target.id === "morebtn") { shown += 40; render(); return; }
+    if (e.target.id === "qclear") { const q = document.getElementById("q"); q.value = ""; setQuery(""); q.focus(); return; }
+    const op = e.target.closest("[data-open]"); if (op) { openStory(+op.dataset.open); return; }
     if (e.target.id === "close" || e.target.id === "overlay") { closeStory(); return; }
     const c = e.target.closest(".card[data-i]"); if (c) openStory(+c.dataset.i);
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeStory(); });
+  function setQuery(v) { query = v.trim(); terms = fold(query).split(/\s+/).filter(t => t.length > 1); shown = 30; render(); }
+  let qt; document.getElementById("q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => setQuery(e.target.value), 150); });
   render();
 })();
 </script>

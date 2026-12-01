@@ -14,6 +14,7 @@ import math
 import re
 import sys
 import unicodedata
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
@@ -33,9 +34,10 @@ SOURCES = [
     {"id": "n1", "name": "N1 Slovenija", "bias": "L", "home": "https://n1info.si",
      "feeds": ["https://n1info.si/feed/", "https://n1info.si/novice/slovenija/feed/"]},
     {"id": "dnevnik", "name": "Dnevnik", "bias": "L", "home": "https://www.dnevnik.si",
-     "feeds": ["https://www.dnevnik.si/rss"]},
+     "feeds": ["https://www.dnevnik.si/rss.xml", "https://www.dnevnik.si/rss/novice"],
+     "fallback": "dnevnik.si"},
     {"id": "necenzurirano", "name": "Necenzurirano", "bias": "L", "home": "https://necenzurirano.si",
-     "feeds": ["https://necenzurirano.si/rss"]},
+     "feeds": ["https://necenzurirano.si/rss"], "fallback": "necenzurirano.si"},
     {"id": "rtv", "name": "RTV SLO", "bias": "C", "home": "https://www.rtvslo.si",
      "feeds": ["https://img.rtvslo.si/feeds/01.xml", "https://img.rtvslo.si/feeds/02.xml",
                "https://img.rtvslo.si/feeds/04.xml"]},
@@ -48,13 +50,13 @@ SOURCES = [
     {"id": "vecer", "name": "Večer", "bias": "C", "home": "https://vecer.com",
      "feeds": ["https://vecer.com/rss"]},
     {"id": "sta", "name": "STA", "bias": "C", "home": "https://www.sta.si",
-     "feeds": ["https://www.sta.si/rss-0"]},
+     "feeds": ["https://www.sta.si/rss-0"], "fallback": "sta.si"},
     {"id": "nova24", "name": "Nova24TV", "bias": "R", "home": "https://nova24tv.si",
      "feeds": ["https://nova24tv.si/feed/"]},
     {"id": "demokracija", "name": "Demokracija", "bias": "R", "home": "https://demokracija.si",
      "feeds": ["https://demokracija.si/feed/", "https://demokracija.si/feed/?paged=2"]},
     {"id": "reporter", "name": "Reporter", "bias": "R", "home": "https://reporter.si",
-     "feeds": ["https://reporter.si/rss"]},
+     "feeds": ["https://reporter.si/rss"], "fallback": "reporter.si"},
     {"id": "domovina", "name": "Domovina", "bias": "R", "home": "https://www.domovina.je",
      "feeds": ["https://www.domovina.je/feed/"]},
 ]
@@ -103,6 +105,7 @@ IMG_RX = re.compile(r"<img[^>]+src=[\"']([^\"']+)", re.I)
 
 def clean(s):
     s = html.unescape(TAG_RX.sub(" ", s or ""))
+    s = re.sub(r"The post .* appeared first on .*$", "", s, flags=re.S)
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -164,14 +167,105 @@ def parse_feed(raw, src):
     return out
 
 
+def google_news_url(domain):
+    q = urllib.parse.urlencode({"q": f"site:{domain} when:3d", "hl": "sl", "gl": "SI", "ceid": "SI:sl"})
+    return "https://news.google.com/rss/search?" + q
+
+
 def fetch_source(src):
+    """Read the outlet's own feeds. If none work and the outlet has a fallback
+    domain, use Google News' public RSS search for that domain instead
+    (headlines and links only, no summaries or photos)."""
     items, errors = [], []
     for url in src["feeds"]:
         try:
             items += parse_feed(fetch(url), src)
         except Exception as e:
             errors.append(f"{url}: {e}")
+    src["via"] = "rss"
+    if not items and src.get("fallback"):
+        try:
+            gn = parse_feed(fetch(google_news_url(src["fallback"])), src)
+            for a in gn:
+                a["title"] = re.sub(r"\s+[-–|]\s+[^-–|]{2,40}$", "", a["title"]).strip()
+                a["desc"] = ""
+                a["img"] = None
+            items = gn
+            src["via"] = "google"
+        except Exception as e:
+            errors.append(f"google news: {e}")
     return src, items, errors
+
+
+OG_RX = re.compile(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]*>', re.I)
+
+
+def og_image(url):
+    """Look up the article's share image (og:image) when the feed has none."""
+    if "news.google.com" in url:
+        return None
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            head = r.read(200_000).decode("utf-8", "ignore")
+        m = OG_RX.search(head)
+        if m:
+            c = re.search(r'content=["\']([^"\']+)', m.group(0))
+            if c and c.group(1).startswith("http"):
+                return html.unescape(c.group(1))
+    except Exception:
+        pass
+    return None
+
+
+# ---------------------------------------------------------------- coverage summary
+WORD_RX = re.compile(r"[a-zA-ZčšžćđČŠŽĆĐ]{4,}")
+
+
+def side_words(articles, bias_of):
+    """For each side, the words it uses that the other sides use less.
+    Words are grouped by a crude stem so inflected forms count together;
+    the most common spelling is shown."""
+    per = {"L": {}, "C": {}, "R": {}}
+    forms = {}
+    in_title = set()
+    for a in articles:
+        side = bias_of[a["source"]]
+        seen = set()
+        title_stems = {norm(w.lower())[:6] for w in WORD_RX.findall(a["title"])}
+        for w in WORD_RX.findall(a["title"] + " " + a["desc"]):
+            lw = w.lower()
+            if lw in STOP or lw in EXTRA_STOP:
+                continue
+            st = norm(lw)[:6]
+            if st in seen:
+                continue
+            seen.add(st)
+            per[side][st] = per[side].get(st, 0) + 1
+            if st in title_stems:
+                in_title.add(st)
+            forms.setdefault(st, {})
+            forms[st][lw] = forms[st].get(lw, 0) + 1
+    n = {k: max(1, sum(1 for a in articles if bias_of[a["source"]] == k)) for k in per}
+    out = {}
+    for k in per:
+        if not per[k]:
+            continue
+        scored = []
+        for st, c in per[k].items():
+            mine = c / n[k]
+            others = max((per[o].get(st, 0) / n[o]) for o in per if o != k and per[o]) if any(per[o] for o in per if o != k) else 0
+            score = mine - others
+            if score > 0.25:
+                scored.append((score + (0.5 if st in in_title else 0) + len(st) / 50, c, st))
+        scored.sort(reverse=True)
+        out[k] = [max(forms[st], key=forms[st].get) for _, _, st in scored[:5]]
+    common = set(per["L"]) & set(per["C"]) & set(per["R"]) if all(per.values()) else set()
+    if not common:
+        nonempty = [set(v) for v in per.values() if v]
+        common = set.intersection(*nonempty) if len(nonempty) > 1 else set()
+    common_words = sorted(common, key=lambda st: -sum(per[k].get(st, 0) for k in per))[:5]
+    return out, [max(forms[st], key=forms[st].get) for st in common_words]
 
 
 # ---------------------------------------------------------------- grouping
@@ -181,6 +275,13 @@ mu ji jim to ta te ti tega temu tem tej teh tisti kaj kdo kje kako zakaj kateri 
 katero ima imajo imel lahko več manj zelo samo vse vsi vseh ker saj kar pa a ampak
 leta leto let dan dni danes včeraj jutri ura ur novi nova novo nov prvi prva video foto
 slovenija slovenije sloveniji slovenski slovenska slovensko mladina""".split())
+EXTRA_STOP = set("""bodo bila bilo bili bomo boste niso nismo nima nimajo tudi zato zaradi
+glede pravi pravijo dejal dejala dejali poročali poroča poročajo letos lani danes sicer
+okoli skoraj prav tako sedaj zdaj nato potem kjer tisto takšen takšna takšne svoje svoj
+svojo svojega njegov njegova njihov njihova njene vendar ampak čeprav medtem
+post piše pišejo vaše naša naše vaša povedal povedala kakor njih enega ena eno spet znova
+zopet nazadnje teden tednu dneva prej pozneje kasneje več vsaj nekaj nekateri drugi druga
+drugo novih nove novega tega teden lahko morajo mora bodo bilo prvič drugič zelo dobro""".split())
 
 
 def norm(s):
@@ -271,7 +372,7 @@ def main():
             articles.append(a)
             kept += 1
         status.append({"id": src["id"], "name": src["name"], "bias": src["bias"],
-                       "home": src["home"], "ok": bool(items), "count": kept})
+                       "home": src["home"], "ok": bool(items), "count": kept, "via": src.get("via", "rss")})
         print(f"{src['name']:15} fetched {len(items):3}  kept {kept:3}  {'; '.join(errors)[:120]}", file=sys.stderr)
 
     bias_of = {s["id"]: s["bias"] for s in SOURCES}
@@ -288,16 +389,33 @@ def main():
         # headline: prefer a center source, then the earliest
         lead = next((a for a in c if bias_of[a["source"]] == "C"), c[-1])
         img = next((a["img"] for a in c if a["img"]), None)
+        words, common = side_words(c, bias_of) if len(srcs) > 1 else ({}, [])
+        first = min((a for a in c if a["date"]), key=lambda a: a["date"], default=None)
         latest = max((a["date"] for a in c if a["date"]), default=None)
         stories.append({
             "title": lead["title"], "summary": lead["desc"][:260], "img": img,
             "topic": max(topics, key=topics.get), "counts": counts, "nsources": len(srcs),
             "updated": latest.isoformat() if latest else None,
+            "words": words, "common": common,
+            "first": {"source": first["source"], "date": first["date"].isoformat()} if first and len(srcs) > 1 else None,
             "articles": [{"source": a["source"], "title": a["title"], "link": a["link"],
                           "desc": a["desc"][:220],
                           "date": a["date"].isoformat() if a["date"] else None} for a in c],
         })
     stories.sort(key=lambda s: (s["nsources"], s["updated"] or ""), reverse=True)
+
+    # photos for the top stories: feed image first, else the article's share image
+    need = [s for s in stories if s["nsources"] > 1 and not s["img"]][:30]
+    def find_img(s):
+        for a in s["articles"][:4]:
+            u = og_image(a["link"])
+            if u:
+                return u
+        return None
+    with ThreadPoolExecutor(8) as ex:
+        for s, u in zip(need, ex.map(find_img, need)):
+            s["img"] = u
+    print(f"photos: {sum(1 for s in stories if s['nsources'] > 1 and s['img'])}/{sum(1 for s in stories if s['nsources'] > 1)} top stories", file=sys.stderr)
 
     data = {"generated": now.isoformat(), "sources": status, "stories": stories}
     page = TEMPLATE.read_text(encoding="utf-8").replace(
