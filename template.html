@@ -287,7 +287,6 @@ const D = /*__DATA__*/null;
       <div class="kicker"><span>${esc(s.topic)}</span><span>·</span><span>${ago(s.updated)}</span></div>
       <h3>${hi(s.title)}</h3>
       ${s.summary && (lead || !s.img) ? `<p class="sum">${hi(s.summary)}</p>` : ""}
-      ${words ? `<p class="lead-words">Poudarki strani: ${words}</p>` : ""}
       ${bar(s.counts)}
       <div class="meta"><span><strong>${s.nsources}</strong> ${nWord(s.nsources, VIR)} · ${s.articles.length} ${nWord(s.articles.length, CL)}</span><span>${domSide(s.counts)}</span></div>
       </div>
@@ -363,7 +362,6 @@ const D = /*__DATA__*/null;
       <div class="panel-top"><div><div class="kicker"><span>${esc(s.topic)}</span><span>·</span><span>${s.nsources} ${nWord(s.nsources, VIR)}</span><span>·</span><span>${ago(s.updated)}</span></div>
       <h2 id="ptitle">${esc(s.title)}</h2></div><button class="close" id="close" aria-label="Zapri">×</button></div>
       ${bar(s.counts)}
-      ${summary(s, by)}
       <div class="cols">${["L", "C", "R"].map(k => `<div class="col" style="--c:${VARS[k]}"><h3>${SIDES[k]} <small>${by[k].length}</small></h3>${
         by[k].length ? by[k].map(({ a, o }) => `<div class="art"><span class="src" style="--c:${VARS[k]}">${esc(o.name)}</span>
           <a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a>${a.desc ? `<p>${esc(a.desc)}</p>` : ""}<time>${ago(a.date)}</time></div>`).join("")
