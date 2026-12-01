@@ -1,0 +1,306 @@
+<title>Vse strani</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Slovenske novice iz levih, sredinskih in desnih medijev na enem mestu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: newsroom wall. Sticky masthead + topic tabs, lead grid of multi-outlet stories, blindspot strip, compact list, sources. */
+:root {
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --ink: #17191c;
+  --muted: #5d636b;
+  --line: #dfe0dc;
+  --left: #c2412d;
+  --center: #a9a59b;
+  --right: #2f5f9e;
+  --left-soft: #f6e3df;
+  --center-soft: #ecebe6;
+  --right-soft: #e0e9f5;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121416; --surface: #1b1e21; --ink: #eceeef; --muted: #a2a8ae; --line: #2c3035;
+    --left: #e0644f; --center: #8f8b82; --right: #6b9ad8;
+    --left-soft: #3a211c; --center-soft: #2a2b2a; --right-soft: #1c2a3d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121416; --surface: #1b1e21; --ink: #eceeef; --muted: #a2a8ae; --line: #2c3035;
+  --left: #e0644f; --center: #8f8b82; --right: #6b9ad8;
+  --left-soft: #3a211c; --center-soft: #2a2b2a; --right-soft: #1c2a3d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 17px/1.5 var(--body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--right); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header.mast { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.mast .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-block: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-mark { display: grid; grid-template-columns: repeat(3, 6px); gap: 2px; height: 22px; }
+.brand-mark span { border-radius: 2px; }
+.brand-mark span:nth-child(1) { background: var(--left); }
+.brand-mark span:nth-child(2) { background: var(--center); }
+.brand-mark span:nth-child(3) { background: var(--right); }
+.brand b { font: 800 1.45rem/1 var(--display); letter-spacing: -0.02em; }
+.stamp { color: var(--muted); font-size: 0.88rem; }
+nav.tabs { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; }
+nav.tabs button { border: 1px solid transparent; background: none; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.95rem; white-space: nowrap; color: var(--muted); }
+nav.tabs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+nav.tabs button:hover { border-color: var(--line); }
+
+main { padding-block: 24px 48px; display: grid; gap: 40px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
+.sec-head h2 { font: 800 1.35rem/1.2 var(--display); margin: 0; letter-spacing: -0.01em; }
+.sec-head p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: end; }
+.intro h1 { font: 800 clamp(1.7rem, 4vw, 2.5rem)/1.1 var(--display); margin: 0 0 8px; letter-spacing: -0.02em; text-wrap: balance; }
+.intro p { margin: 0; color: var(--muted); max-width: 62ch; }
+.legend { display: flex; gap: 14px; font-size: 0.88rem; color: var(--muted); flex-wrap: wrap; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; text-align: left; min-width: 0; transition: border-color .15s; }
+.card:hover { border-color: var(--muted); }
+.card.lead { grid-column: 1 / -1; }
+.card.lead h3 { font-size: clamp(1.3rem, 2.6vw, 1.75rem); }
+.kicker { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; display: flex; gap: 8px; flex-wrap: wrap; }
+.card h3 { font: 700 1.12rem/1.3 var(--display); margin: 0; text-wrap: balance; }
+.card .sum { margin: 0; color: var(--muted); font-size: 0.96rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.card.lead .sum { -webkit-line-clamp: 4; max-width: 75ch; }
+.meta { display: flex; justify-content: space-between; gap: 8px; font-size: 0.86rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: auto; flex-wrap: wrap; }
+.meta strong { color: var(--ink); }
+
+.bar { display: flex; height: 22px; border-radius: 4px; overflow: hidden; font-size: 0.72rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bar span { display: flex; align-items: center; padding: 0 6px; white-space: nowrap; overflow: hidden; color: #fff; min-width: 0; }
+.bar .L { background: var(--left); }
+.bar .C { background: var(--center); color: #1d1d1b; }
+.bar .R { background: var(--right); }
+.bar.thin { height: 6px; }
+.bar.thin span { padding: 0; }
+
+.blind { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.blind .card { gap: 8px; }
+.flag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+.flag.noL { background: var(--right-soft); color: var(--right); }
+.flag.noR { background: var(--left-soft); color: var(--left); }
+
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 12px; font-size: 0.88rem; cursor: pointer; }
+.filters button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+.list { display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); }
+.row { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--line); align-items: baseline; }
+.row:first-child { border-top: 0; }
+.row a { text-decoration: none; font-weight: 600; }
+.row a:hover { text-decoration: underline; }
+.row time, .art time { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.src { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
+.src::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+.more { margin-top: 12px; }
+.more button { border: 1px solid var(--line); background: var(--surface); padding: 8px 16px; border-radius: 999px; cursor: pointer; font-weight: 600; }
+
+.sources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sources > div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; border-top: 4px solid var(--c); }
+.sources h3 { font: 700 1rem var(--display); margin: 0 0 8px; }
+.sources ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.93rem; }
+.sources li { display: flex; justify-content: space-between; gap: 8px; }
+.sources li small { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.note { color: var(--muted); font-size: 0.9rem; max-width: 75ch; }
+.empty { color: var(--muted); padding: 16px; margin: 0; }
+
+.overlay { position: fixed; inset: 0; background: rgb(0 0 0 / .45); z-index: 20; display: flex; justify-content: center; align-items: flex-start; overflow-y: auto; padding: calc(env(safe-area-inset-top, 0px) + 24px) max(12px, env(safe-area-inset-right, 0px)) 24px max(12px, env(safe-area-inset-left, 0px)); }
+.panel { background: var(--bg); border-radius: 14px; max-width: 1040px; width: 100%; padding: 20px; display: grid; gap: 16px; }
+.panel-top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.panel h2 { font: 800 clamp(1.3rem, 3vw, 1.8rem)/1.2 var(--display); margin: 4px 0 0; text-wrap: balance; }
+.close { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; width: 38px; height: 38px; cursor: pointer; font-size: 1.2rem; flex: none; }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.col { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; display: grid; gap: 12px; align-content: start; border-top: 4px solid var(--c); }
+.col h3 { margin: 0; font: 700 0.95rem var(--display); display: flex; justify-content: space-between; }
+.col h3 small { color: var(--muted); font-weight: 600; }
+.art { display: grid; gap: 4px; padding-top: 10px; border-top: 1px solid var(--line); }
+.col h3 + .art { border-top: 0; padding-top: 0; }
+.art a { font-weight: 700; text-decoration: none; line-height: 1.3; }
+.art a:hover { text-decoration: underline; }
+.art p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.col .none { color: var(--muted); font-size: 0.92rem; font-style: italic; margin: 0; }
+
+footer { border-top: 1px solid var(--line); padding-block: 20px 40px; color: var(--muted); font-size: 0.88rem; }
+
+@media (max-width: 760px) {
+  nav.tabs { margin-left: 0; width: 100%; }
+  .intro { grid-template-columns: 1fr; }
+  .cols, .sources { grid-template-columns: 1fr; }
+  .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .row .src { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Vse strani, domov"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><b>Vse strani</b></a>
+    <span class="stamp" id="stamp"></span>
+    <nav class="tabs" id="tabs" aria-label="Rubrike"></nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section class="intro">
+    <div>
+      <h1>Ista novica, tri strani.</h1>
+      <p>Novice iz politike in gospodarstva, zbrane iz levih, sredinskih in desnih slovenskih medijev. Kliknite zgodbo in primerjajte, kako jo predstavi vsaka stran.</p>
+    </div>
+    <div class="legend"><span style="--c:var(--left)">Levo</span><span style="--c:var(--center)">Sredina</span><span style="--c:var(--right)">Desno</span></div>
+  </section>
+
+  <section aria-labelledby="h-top">
+    <div class="sec-head"><h2 id="h-top">Glavne zgodbe</h2><p>O njih poroča več medijev</p></div>
+    <div class="grid" id="top"></div>
+  </section>
+
+  <section aria-labelledby="h-blind">
+    <div class="sec-head"><h2 id="h-blind">Slepe pege</h2><p>Zgodbe, ki jih ena stran spregleda</p></div>
+    <div class="blind" id="blind"></div>
+  </section>
+
+  <section aria-labelledby="h-rest">
+    <div class="sec-head"><h2 id="h-rest">Vse novice</h2>
+      <div class="filters" id="sidefilter" aria-label="Filtriraj po strani"></div>
+    </div>
+    <div class="list" id="rest"></div>
+    <div class="more" id="more"></div>
+  </section>
+
+  <section aria-labelledby="h-src" id="viri">
+    <div class="sec-head"><h2 id="h-src">Viri</h2><p>Kdo je na kateri strani</p></div>
+    <div class="sources" id="sources"></div>
+    <p class="note">Razvrstitev medijev je uredniška ocena na podlagi javno znane usmeritve, lastništva in raziskav slovenskega medijskega prostora. Ni absolutna resnica in jo je mogoče spremeniti. Zgodbe se združujejo samodejno po podobnosti naslovov in povzetkov, zato je kakšna povezava lahko napačna ali manjkajoča.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">Vse strani zbira naslove in povzetke iz javnih RSS virov in vedno povezuje na izvirni članek. Brez naročnin, brez oglasov, brez sledenja.</div></footer>
+
+<div class="overlay" id="overlay" hidden></div>
+
+<script>
+const D = /*__DATA__*/null;
+(function () {
+  const SIDES = { L: "Levo", C: "Sredina", R: "Desno" };
+  const VARS = { L: "var(--left)", C: "var(--center)", R: "var(--right)" };
+  const TOPICS = ["Vse", "Politika", "Gospodarstvo", "Svet"];
+  const src = Object.fromEntries(D.sources.map(s => [s.id, s]));
+  let topic = "Vse", side = "all", shown = 30;
+  try { topic = localStorage.getItem("vs-topic") || "Vse"; } catch (e) {}
+  if (!TOPICS.includes(topic)) topic = "Vse";
+
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = new Intl.DateTimeFormat("sl-SI", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Ljubljana" });
+  const ago = iso => {
+    if (!iso) return "";
+    const m = Math.round((Date.now() - new Date(iso)) / 60000);
+    if (m < 60) return `pred ${Math.max(m, 1)} min`;
+    const h = Math.round(m / 60);
+    if (h < 24) return `pred ${h} h`;
+    return fmt.format(new Date(iso));
+  };
+  const nWord = (n, forms) => n === 1 ? forms[0] : n === 2 ? forms[1] : n < 5 ? forms[2] : forms[3];
+  const VIR = ["vir", "vira", "viri", "virov"], CL = ["članek", "članka", "članki", "člankov"];
+  const pct = c => { const t = c.L + c.C + c.R || 1; return { L: Math.round(c.L / t * 100), C: Math.round(c.C / t * 100), R: Math.round(c.R / t * 100) }; };
+  const bar = (c, thin) => {
+    const p = pct(c);
+    return `<div class="bar${thin ? " thin" : ""}" role="img" aria-label="Levo ${p.L} %, sredina ${p.C} %, desno ${p.R} %">` +
+      ["L", "C", "R"].filter(k => p[k] > 0).map(k => `<span class="${k}" style="flex:${p[k]}">${thin ? "" : (p[k] >= 18 ? SIDES[k] + " " : "") + p[k] + "%"}</span>`).join("") + "</div>";
+  };
+  const domSide = c => { const p = pct(c); const k = ["L", "C", "R"].sort((a, b) => p[b] - p[a])[0]; return `${p[k]} % ${SIDES[k].toLowerCase()}`; };
+  const inTopic = s => topic === "Vse" || s.topic === topic;
+
+  document.getElementById("stamp").textContent = "Posodobljeno " + fmt.format(new Date(D.generated));
+
+  function card(s, i, lead) {
+    return `<button class="card${lead ? " lead" : ""}" data-i="${i}">
+      <div class="kicker"><span>${esc(s.topic)}</span><span>·</span><span>${ago(s.updated)}</span></div>
+      <h3>${esc(s.title)}</h3>
+      ${s.summary ? `<p class="sum">${esc(s.summary)}</p>` : ""}
+      ${bar(s.counts)}
+      <div class="meta"><span><strong>${s.nsources}</strong> ${nWord(s.nsources, VIR)} · ${s.articles.length} ${nWord(s.articles.length, CL)}</span><span>${domSide(s.counts)}</span></div>
+    </button>`;
+  }
+
+  function render() {
+    document.getElementById("tabs").innerHTML = TOPICS.map(t => `<button aria-pressed="${t === topic}" data-t="${t}">${t}</button>`).join("");
+    const all = D.stories.map((s, i) => ({ s, i })).filter(x => inTopic(x.s));
+    const multi = all.filter(x => x.s.nsources > 1);
+
+    const top = multi.slice(0, 9);
+    document.getElementById("top").innerHTML = top.length
+      ? top.map((x, k) => card(x.s, x.i, k === 0)).join("")
+      : `<p class="empty">Ta trenutek ni zgodb, o katerih bi poročalo več medijev.</p>`;
+
+    const blind = multi.filter(x => { const c = x.s.counts; return (c.L === 0 || c.R === 0) && (c.L + c.R) > 0; }).slice(0, 8);
+    document.getElementById("blind").innerHTML = blind.length ? blind.map(x => {
+      const c = x.s.counts, miss = c.L === 0 ? "L" : "R";
+      return `<button class="card" data-i="${x.i}">
+        <span><span class="flag no${miss}">Slepa pega: ${miss === "L" ? "levica" : "desnica"} ne poroča</span></span>
+        <h3>${esc(x.s.title)}</h3>${bar(c, true)}
+        <div class="meta"><span>${x.s.nsources} ${nWord(x.s.nsources, VIR)}</span><span>${ago(x.s.updated)}</span></div></button>`;
+    }).join("") : `<p class="empty">Danes ni izrazitih slepih peg.</p>`;
+
+    document.getElementById("sidefilter").innerHTML = [["all", "Vse strani"], ["L", "Levo"], ["C", "Sredina"], ["R", "Desno"]]
+      .map(([k, l]) => `<button aria-pressed="${k === side}" data-s="${k}">${l}</button>`).join("");
+    let rows = [];
+    all.forEach(x => x.s.articles.forEach(a => rows.push({ a, i: x.i })));
+    rows = rows.filter(r => src[r.a.source] && (side === "all" || src[r.a.source].bias === side));
+    rows.sort((p, q) => (q.a.date || "").localeCompare(p.a.date || ""));
+    document.getElementById("rest").innerHTML = rows.length ? rows.slice(0, shown).map(r => {
+      const s = src[r.a.source];
+      return `<div class="row"><span class="src" style="--c:${VARS[s.bias]}">${esc(s.name)}</span>
+        <a href="${esc(r.a.link)}" target="_blank" rel="noopener">${esc(r.a.title)}</a><time>${ago(r.a.date)}</time></div>`;
+    }).join("") : `<p class="empty">Ni novic za ta izbor.</p>`;
+    document.getElementById("more").innerHTML = rows.length > shown ? `<button id="morebtn">Pokaži več (${rows.length - shown})</button>` : "";
+
+    document.getElementById("sources").innerHTML = ["L", "C", "R"].map(k => `<div style="--c:${VARS[k]}"><h3>${SIDES[k]}</h3><ul>` +
+      D.sources.filter(s => s.bias === k).map(s => `<li><a href="${esc(s.home)}" target="_blank" rel="noopener">${esc(s.name)}</a><small>${s.ok ? s.count + " " + nWord(s.count, CL) : "vir trenutno ni dosegljiv"}</small></li>`).join("") +
+      `</ul></div>`).join("");
+  }
+
+  function openStory(i) {
+    const s = D.stories[i];
+    const by = { L: [], C: [], R: [] };
+    s.articles.forEach(a => { const o = src[a.source]; if (o) by[o.bias].push({ a, o }); });
+    const ov = document.getElementById("overlay");
+    ov.innerHTML = `<div class="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+      <div class="panel-top"><div><div class="kicker"><span>${esc(s.topic)}</span><span>·</span><span>${s.nsources} ${nWord(s.nsources, VIR)}</span><span>·</span><span>${ago(s.updated)}</span></div>
+      <h2 id="ptitle">${esc(s.title)}</h2></div><button class="close" id="close" aria-label="Zapri">×</button></div>
+      ${bar(s.counts)}
+      <div class="cols">${["L", "C", "R"].map(k => `<div class="col" style="--c:${VARS[k]}"><h3>${SIDES[k]} <small>${by[k].length}</small></h3>${
+        by[k].length ? by[k].map(({ a, o }) => `<div class="art"><span class="src" style="--c:${VARS[k]}">${esc(o.name)}</span>
+          <a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a>${a.desc ? `<p>${esc(a.desc)}</p>` : ""}<time>${ago(a.date)}</time></div>`).join("")
+        : `<p class="none">Mediji s te strani o zgodbi niso poročali.</p>`}</div>`).join("")}</div>
+    </div>`;
+    ov.hidden = false;
+    document.body.style.overflow = "hidden";
+    document.getElementById("close").focus();
+  }
+  function closeStory() { const ov = document.getElementById("overlay"); if (ov.hidden) return; ov.hidden = true; ov.innerHTML = ""; document.body.style.overflow = ""; }
+
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-t]"); if (t) { topic = t.dataset.t; shown = 30; try { localStorage.setItem("vs-topic", topic); } catch (x) {} render(); return; }
+    const sf = e.target.closest("[data-s]"); if (sf) { side = sf.dataset.s; shown = 30; render(); return; }
+    if (e.target.id === "morebtn") { shown += 40; render(); return; }
+    if (e.target.id === "close" || e.target.id === "overlay") { closeStory(); return; }
+    const c = e.target.closest(".card[data-i]"); if (c) openStory(+c.dataset.i);
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeStory(); });
+  render();
+})();
+</script>
