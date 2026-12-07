@@ -14,6 +14,7 @@ import math
 import re
 import sys
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -58,7 +59,7 @@ SOURCES = [
     {"id": "reporter", "name": "Reporter", "bias": "R", "home": "https://reporter.si",
      "feeds": ["https://reporter.si/rss"], "fallback": "reporter.si"},
     {"id": "domovina", "name": "Domovina", "bias": "R", "home": "https://www.domovina.je",
-     "feeds": ["https://www.domovina.je/feed/"]},
+     "feeds": ["https://www.domovina.je/feed/"], "fallback": "domovina.je"},
 ]
 
 # ---------------------------------------------------------------- topics
@@ -95,6 +96,14 @@ def topic_of(text, link, cats):
 # ---------------------------------------------------------------- fetching
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/xml, */*"})
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        if e.code not in (406, 415):
+            raise
+    # Some servers reject the specific Accept list; retry with a plain one.
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
     with urllib.request.urlopen(req, timeout=25) as r:
         return r.read()
 
